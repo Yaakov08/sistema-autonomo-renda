@@ -1,0 +1,107 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sistema-autonomo-renda.local/schemas/integration.schema.json",
+  "title": "Integration",
+  "description": "Contrato de dados para integrações do SAR com serviços externos.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "integration_id",
+    "provider",
+    "integration_type",
+    "name",
+    "environment",
+    "status",
+    "configuration",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "integration_id": {
+      "type": "string",
+      "pattern": "^int_[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "brand_id": {
+      "type": "string",
+      "pattern": "^brd_[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 100,
+      "pattern": "^[a-z][a-z0-9_-]*$"
+    },
+    "integration_type": {
+      "type": "string",
+      "enum": [
+        "payment",
+        "social_media",
+        "storage",
+        "email",
+        "analytics",
+        "checkout",
+        "automation",
+        "other"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 150
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "environment": {
+      "type": "string",
+      "enum": [
+        "production",
+        "sandbox",
+        "development"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "disabled",
+        "error",
+        "revoked"
+      ]
+    },
+    "external_account_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "credential_reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "configuration": {
+      "type": "object"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_verified_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
+
