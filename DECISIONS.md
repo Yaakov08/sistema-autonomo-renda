@@ -157,3 +157,113 @@ A estrutura completa aprovada está definida na proposta de diretórios da Etapa
 ### Escopo
 
 Esta decisão define a organização lógica do projeto. Não representa a implementação dos diretórios, módulos ou funcionalidades descritos.
+
+## ADR-017 — Sistema de Identificadores
+
+**Status:** Aprovada  
+**Data:** 2026-12-16
+
+### Contexto
+
+O SAR deverá administrar múltiplas marcas, produtos, clientes, pedidos, campanhas, conteúdos e integrações.
+
+É necessário estabelecer um padrão de identificação que garanta unicidade, estabilidade, rastreabilidade e independência em relação aos nomes das entidades e aos provedores externos.
+
+### Decisão
+
+Adotar UUIDv7 como padrão para todos os identificadores internos do SAR, acompanhado de um prefixo que identifica o tipo da entidade.
+
+Formato:
+
+`<prefixo><uuidv7>`
+
+Exemplos:
+
+- `brd_019b8a2c-7f31-7a21-9d40-123456789abc`
+- `prd_019b8a2c-8a42-7b31-8e50-123456789abc`
+- `ord_019b8a2c-9b53-7c41-8f60-123456789abc`
+
+### Registro inicial de prefixos
+
+| Entidade | Prefixo |
+|---|---|
+| Marca | `brd_` |
+| Produto | `prd_` |
+| Conteúdo | `cnt_` |
+| Campanha | `cmp_` |
+| Cliente | `cus_` |
+| Pedido | `ord_` |
+| Evento | `evt_` |
+| Integração | `int_` |
+| Fonte | `src_` |
+
+Novos tipos de entidades poderão receber prefixos próprios, respeitando a convenção estabelecida.
+
+### Regras gerais
+
+1. Todos os identificadores internos serão gerados pelo SAR.
+2. Os identificadores serão permanentes e não poderão ser reutilizados.
+3. Cada tipo de entidade terá um prefixo exclusivo.
+4. Os UUIDs deverão seguir o formato canônico, em letras minúsculas.
+5. Os identificadores não poderão depender de nomes, títulos, datas, slugs ou dados pessoais.
+6. Alterações de nome ou slug não poderão modificar o identificador original.
+7. Slugs serão utilizados apenas como identificadores auxiliares legíveis.
+8. Slugs deverão respeitar o contexto de unicidade definido para cada entidade.
+
+### Identificadores externos
+
+IDs fornecidos por plataformas externas deverão ser armazenados separadamente dos identificadores internos.
+
+Cada referência externa deverá permitir identificar, no mínimo, o provedor e o identificador fornecido por ele.
+
+Os identificadores externos nunca substituirão as chaves primárias internas do SAR.
+
+### Eventos e idempotência
+
+Eventos terão identificadores internos próprios.
+
+Notificações recebidas de provedores externos deverão possuir mecanismo de deduplicação, utilizando a identificação do provedor e o identificador externo do evento.
+
+O processamento repetido de uma mesma notificação não poderá gerar duplicação de operações comerciais.
+
+### Isolamento entre marcas
+
+Registros comerciais e operacionais deverão manter associação explícita com a marca correspondente, quando aplicável.
+
+Clientes serão isolados por marca por padrão. Não haverá compartilhamento automático de registros ou dados pessoais entre marcas.
+
+A unicidade global dos identificadores não substitui os mecanismos de autorização e isolamento de dados.
+
+### Implementação técnica
+
+A geração de UUIDv7 deverá ficar encapsulada em um componente central do SAR.
+
+Os módulos não deverão implementar seus próprios geradores independentes.
+
+A implementação deverá utilizar a biblioteca padrão do Python quando compatível ou uma biblioteca externa apropriada, sem expor essa dependência aos demais módulos.
+
+### Consequências
+
+**Benefícios esperados:**
+
+- Identificadores estáveis e únicos.
+- Melhor rastreabilidade dos registros.
+- Independência em relação a plataformas externas.
+- Ordenação temporal aproximada dos registros.
+- Facilidade de integração entre módulos.
+- Maior segurança contra enumeração simples de registros.
+
+**Custos e limitações:**
+
+- Necessidade de implementar um gerador central.
+- Necessidade de manter um registro dos prefixos.
+- Os prefixos acrescentam uma pequena camada de tratamento aos identificadores.
+- UUIDv7 não substitui controles de acesso nem mecanismos de segurança.
+
+### Escopo
+
+Esta decisão estabelece a convenção oficial de identificação do SAR. Não representa a implementação do gerador, dos esquemas ou das entidades.
+
+A implementação ocorrerá em etapa posterior, conforme os contratos técnicos do projeto.
+
+
