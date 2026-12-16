@@ -23,13 +23,13 @@ O evento representa o acontecimento, não a execução das ações decorrentes d
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|
-| `schema_version` | Sim | Versão do contrato. |
+| `schema_version` | Sim | Versão do contrato (inteiro); valor atual `1`. |
 | `event_id` | Sim | Identificador interno do evento. |
 | `brand_id` | Não | Marca relacionada. Ausente para eventos globais do SAR. |
 | `event_type` | Sim | Tipo do acontecimento, em formato hierárquico. |
 | `source_type` | Sim | Origem interna (`internal`) ou externa (`external`). |
-| `source_name` | Sim | Sistema ou serviço que originou o evento. |
-| `external_event_id` | Não | Identificador fornecido pela origem externa. |
+| `provider` | Condicional | Provedor externo que originou o evento. Obrigatório quando `source_type` for `external`. |
+| `external_event_id` | Condicional | Identificador fornecido pela origem externa. Obrigatório quando `source_type` for `external`. |
 | `occurred_at` | Sim | Momento em que o acontecimento ocorreu. |
 | `received_at` | Sim | Momento em que o SAR recebeu ou registrou o evento. |
 | `processed_at` | Não | Momento da conclusão do processamento. |
@@ -51,11 +51,13 @@ Um evento com status `processed` deve possuir `processed_at`.
 
 `source_type` diferencia eventos internos de eventos externos.
 
-`source_name` identifica a origem, por exemplo `sar`, `kiwify` ou `instagram`.
+`provider` identifica o provedor externo de origem, por exemplo `kiwify` ou `instagram`. Eventos internos (`source_type = internal`) não exigem `provider` nem `external_event_id`.
 
-Quando a origem fornecer um identificador externo, ele será registrado em `external_event_id`. A deduplicação deve utilizar a combinação de `source_name` e `external_event_id`, considerando também o escopo da integração quando necessário.
+Eventos externos (`source_type = external`) devem informar `provider` e `external_event_id`; o schema rejeita eventos externos sem esses campos. O `provider` segue o mesmo formato do campo homônimo do contrato `integration`.
 
-A aplicação deve impedir que o mesmo evento externo seja processado mais de uma vez. A ausência de identificador externo exige uma estratégia específica da integração; não se deve presumir que eventos com payloads iguais sejam necessariamente duplicados.
+A deduplicação deve utilizar a combinação de `provider` e `external_event_id`, considerando também o escopo da integração quando necessário.
+
+A aplicação deve impedir que o mesmo evento externo seja processado mais de uma vez. Não se deve presumir que eventos com payloads iguais sejam necessariamente duplicados.
 
 ## 6. Payload e segurança
 

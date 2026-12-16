@@ -23,7 +23,7 @@ Exemplos:
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `schema_version` | integer | Sim | Versão do contrato |
+| `schema_version` | integer | Sim | Versão do contrato; valor atual `1`. |
 | `content_id` | string | Sim | Identificador `cnt_` + UUIDv7 |
 | `brand_id` | string | Sim | Marca responsável |
 | `title` | string | Sim | Título do conteúdo |

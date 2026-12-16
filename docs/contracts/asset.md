@@ -25,7 +25,7 @@ O registro do asset é independente do serviço utilizado para armazenar o arqui
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `schema_version` | integer | Sim | Versão do contrato |
+| `schema_version` | integer | Sim | Versão do contrato; valor atual `1`. |
 | `asset_id` | string | Sim | Identificador `ast_` + UUIDv7 |
 | `brand_id` | string | Sim | Marca responsável |
 | `name` | string | Sim | Nome descritivo |

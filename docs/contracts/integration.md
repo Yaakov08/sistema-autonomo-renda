@@ -1,7 +1,7 @@
 # Contrato de Dados — Integration
 
 **Entidade:** `integration`  
-**Versão:** 1.0.0  
+**Versão do contrato:** 1\
 **Identificador:** `integration_id`  
 **Prefixo:** `int_`  
 **Localização do schema:** `schemas/integration.schema.json`
@@ -24,7 +24,7 @@ A entidade registra a configuração administrativa e operacional da integraçã
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---:|---|
-| `schema_version` | string | Sim | Versão do contrato. |
+| `schema_version` | integer | Sim | Versão do contrato; valor atual `1`. |
 | `integration_id` | string | Sim | Identificador interno único, com prefixo `int_` e UUIDv7. |
 | `brand_id` | string | Não | Marca atendida. Ausente para integração global do SAR. |
 | `provider` | string | Sim | Nome identificador do provedor. |

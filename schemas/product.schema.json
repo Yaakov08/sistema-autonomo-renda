@@ -1,15 +1,18 @@
 
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sistema-autonomo-renda.dev/schemas/customer.schema.json",
-  "title": "Customer",
-  "description": "Contrato de dados para clientes associados a marcas do SAR.",
+  "$id": "urn:sar:schema:product",
+  "title": "SAR Product",
+  "description": "Contrato de dados para produtos administrados pelo SAR.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema_version",
-    "customer_id",
+    "product_id",
     "brand_id",
+    "name",
+    "slug",
+    "product_type",
     "status",
     "created_at",
     "updated_at"
@@ -17,11 +20,11 @@
   "properties": {
     "schema_version": {
       "type": "integer",
-      "const": 1
-    },
-    "customer_id": {
+      "const": 1,
+      "description": "Versão do contrato; valor atual 1."    },
+    "product_id": {
       "type": "string",
-      "pattern": "^cus_[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      "pattern": "^prd_[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
     },
     "brand_id": {
       "type": "string",
@@ -29,22 +32,31 @@
     },
     "name": {
       "type": "string",
-      "minLength": 1
+      "minLength": 1,
+      "pattern": ".*\\S.*"
     },
-    "email": {
+    "slug": {
       "type": "string",
-      "format": "email",
-      "minLength": 3
+      "minLength": 1,
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
     },
-    "phone": {
+    "description": {
+      "type": "string"
+    },
+    "product_type": {
       "type": "string",
-      "pattern": "^\\+[1-9][0-9]{7,14}$"
+      "enum": [
+        "digital",
+        "physical",
+        "service"
+      ]
     },
     "status": {
       "type": "string",
       "enum": [
+        "draft",
         "active",
-        "blocked",
+        "paused",
         "archived"
       ]
     },
@@ -56,14 +68,6 @@
       "type": "string",
       "format": "date-time"
     }
-  },
-  "anyOf": [
-    {
-      "required": ["email"]
-    },
-    {
-      "required": ["phone"]
-    }
-  ]
+  }
 }
 

@@ -1,8 +1,9 @@
 # Contrato de Dados — Product Version
 
 **Contrato:** `product_version`  
-**Versão do schema:** 1  
-**Status:** Aprovado  
+**Versão do contrato:** 1\
+**Status:** Aprovado\
+**Schema:** `schemas/product_version.schema.json`\
 **Entidade relacionada:** `product`
 
 ## 1. Finalidade
@@ -17,7 +18,7 @@ Uma versão publicada não pode ser modificada silenciosamente. Alterações que
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---:|---|
-| `schema_version` | integer | Sim | Versão do contrato de dados. |
+| `schema_version` | integer | Sim | Versão do contrato; valor atual `1`. |
 | `product_version_id` | string | Sim | Identificador único da versão, com prefixo `pvr_` e UUIDv7. |
 | `product_id` | string | Sim | Identificador do produto ao qual a versão pertence. |
 | `version_number` | integer | Sim | Número sequencial da edição dentro do produto. |

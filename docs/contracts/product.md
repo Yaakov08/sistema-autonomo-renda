@@ -1,9 +1,9 @@
 # Contrato da Entidade Product
 
 **Entidade:** `product`  
-**Versão do esquema:** 1  
+**Versão do contrato:** 1\
 **Status:** Aprovado  
-**Esquema:** `product.schema.json`
+**Schema:** `schemas/product.schema.json`
 
 ## 1. Finalidade
 

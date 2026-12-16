@@ -1,6 +1,6 @@
 # SAR — Architecture Decision Records
 **Versão:** 1.0.0  
-**Estado:** Proposta para aprovação
+**Estado:** ADR-001 a ADR-015 ratificadas; ADR-016 a ADR-019 aprovadas
 
 ## ADR-001 — Modelo de negócio
 
@@ -100,7 +100,8 @@
 
 | ID | Estado |
 |---|---|
-| ADR-001 a ADR-015 | Propostas para aprovação |
+| ADR-001 a ADR-015 | Ratificadas |
+| ADR-016 a ADR-019 | Aprovadas |
 
 Toda alteração deverá registrar justificativa, impacto e versão.
 

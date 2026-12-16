@@ -1,7 +1,7 @@
 
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sistema-autonomo-renda.dev/schemas/publication.schema.json",
+  "$id": "urn:sar:schema:publication",
   "title": "Publication",
   "description": "Contrato de dados para publicações de conteúdo do SAR.",
   "type": "object",
@@ -19,8 +19,8 @@
   "properties": {
     "schema_version": {
       "type": "integer",
-      "const": 1
-    },
+      "const": 1,
+      "description": "Versão do contrato; valor atual 1."    },
     "publication_id": {
       "type": "string",
       "pattern": "^pub_[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"

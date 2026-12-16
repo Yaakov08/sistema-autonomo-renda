@@ -16,7 +16,7 @@ Uma campanha pode promover um ou mais produtos. Também pode existir sem associa
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `schema_version` | integer | Sim | Versão do contrato |
+| `schema_version` | integer | Sim | Versão do contrato; valor atual `1`. |
 | `campaign_id` | string | Sim | Identificador `cmp_` + UUIDv7 |
 | `brand_id` | string | Sim | Marca responsável |
 | `name` | string | Sim | Nome da campanha |

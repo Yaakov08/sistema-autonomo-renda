@@ -16,7 +16,7 @@ O pedido é independente dos registros de pagamento e entrega.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `schema_version` | integer | Sim | Versão do contrato |
+| `schema_version` | integer | Sim | Versão do contrato; valor atual `1`. |
 | `order_id` | string | Sim | Identificador interno do pedido |
 | `brand_id` | string | Sim | Marca responsável |
 | `customer_id` | string | Não | Cliente associado ao pedido |

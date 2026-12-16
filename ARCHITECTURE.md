@@ -21,9 +21,9 @@ Responsável por:
 - Descrições.
 - Histórico de alterações.
 
-Identificadores previstos:
-- product.<slug>
-- asset.<slug>
+Identificadores internos (ver ADR-017): prefixo da entidade + UUIDv7, por exemplo `prd_<uuidv7>` e `ast_<uuidv7>`. O `slug` é um atributo legível e não substitui o identificador interno.
+
+Contratos de dados: documentação em `docs/contracts/` e schemas JSON em `schemas/`.
 
 ### 2.2. Content Management
 Responsável por:

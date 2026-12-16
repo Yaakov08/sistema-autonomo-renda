@@ -4,6 +4,15 @@ Todas as alterações relevantes do Sistema Autônomo de Renda (SAR) serão docu
 
 O formato segue uma adaptação do padrão [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), utilizando versionamento semântico quando aplicável.
 
+## [Não lançado]
+
+### Alterado
+- Etapa 1D: schemas JSON movidos para `schemas/`; documentação dos contratos mantida em `docs/contracts/`.
+- `schema_version` padronizado como inteiro `1` em todos os contratos.
+- Schema de `event`: `provider` é o campo canônico de origem externa (`source_name` removido); `provider` e `external_event_id` obrigatórios quando `source_type` for `external`.
+- `$id` dos schemas padronizado como URN estável: `urn:sar:schema:<entidade>`.
+- Estados das ADRs 001–015 (ratificadas) e 016–019 (aprovadas) atualizados.
+
 ## [0.1.0] - 2026-12-16
 
 ### Adicionado

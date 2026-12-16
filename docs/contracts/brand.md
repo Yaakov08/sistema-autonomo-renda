@@ -1,9 +1,9 @@
 # Contrato da Entidade Brand
 
 **Entidade:** `brand`  
-**Versão do esquema:** 1  
+**Versão do contrato:** 1\
 **Status:** Aprovado  
-**Esquema:** `brand.schema.json`
+**Schema:** `schemas/brand.schema.json`
 
 ## 1. Finalidade
 

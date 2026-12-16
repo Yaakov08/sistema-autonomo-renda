@@ -16,7 +16,7 @@ Um mesmo conteúdo pode possuir várias publicações.
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `schema_version` | integer | Sim | Versão do contrato |
+| `schema_version` | integer | Sim | Versão do contrato; valor atual `1`. |
 | `publication_id` | string | Sim | Identificador `pub_` + UUIDv7 |
 | `brand_id` | string | Sim | Marca responsável |
 | `content_id` | string | Sim | Conteúdo associado |

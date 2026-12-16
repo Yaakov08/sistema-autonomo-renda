@@ -16,7 +16,7 @@ Um visitante não se torna automaticamente um cliente. O registro representa uma
 
 | Campo | Tipo | Obrigatório | Descrição |
 |---|---|---|---|
-| `schema_version` | integer | Sim | Versão do contrato, atualmente 1 |
+| `schema_version` | integer | Sim | Versão do contrato; valor atual `1`. |
 | `customer_id` | string | Sim | Identificador permanente do cliente |
 | `brand_id` | string | Sim | Identificador da marca associada |
 | `name` | string | Não | Nome do cliente |

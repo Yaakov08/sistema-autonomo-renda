@@ -1,27 +1,27 @@
 
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sar.yaak0v.dev/schemas/brand.schema.json",
-  "title": "SAR Brand",
-  "description": "Contrato de dados para marcas administradas pelo SAR.",
+  "$id": "urn:sar:schema:customer",
+  "title": "Customer",
+  "description": "Contrato de dados para clientes associados a marcas do SAR.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema_version",
+    "customer_id",
     "brand_id",
-    "name",
-    "slug",
     "status",
-    "default_locale",
-    "timezone",
-    "default_currency",
     "created_at",
     "updated_at"
   ],
   "properties": {
     "schema_version": {
       "type": "integer",
-      "const": 1
+      "const": 1,
+      "description": "Versão do contrato; valor atual 1."    },
+    "customer_id": {
+      "type": "string",
+      "pattern": "^cus_[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
     },
     "brand_id": {
       "type": "string",
@@ -29,37 +29,24 @@
     },
     "name": {
       "type": "string",
-      "minLength": 1,
-      "pattern": ".*\\S.*"
+      "minLength": 1
     },
-    "slug": {
+    "email": {
       "type": "string",
-      "minLength": 1,
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      "format": "email",
+      "minLength": 3
     },
-    "description": {
-      "type": "string"
+    "phone": {
+      "type": "string",
+      "pattern": "^\\+[1-9][0-9]{7,14}$"
     },
     "status": {
       "type": "string",
       "enum": [
-        "draft",
         "active",
-        "paused",
+        "blocked",
         "archived"
       ]
-    },
-    "default_locale": {
-      "type": "string",
-      "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$"
-    },
-    "timezone": {
-      "type": "string",
-      "minLength": 1
-    },
-    "default_currency": {
-      "type": "string",
-      "pattern": "^[A-Z]{3}$"
     },
     "created_at": {
       "type": "string",
@@ -69,6 +56,14 @@
       "type": "string",
       "format": "date-time"
     }
-  }
+  },
+  "anyOf": [
+    {
+      "required": ["email"]
+    },
+    {
+      "required": ["phone"]
+    }
+  ]
 }
 

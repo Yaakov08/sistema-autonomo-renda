@@ -1,31 +1,28 @@
 
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sar.yaak0v.dev/schemas/product.schema.json",
-  "title": "SAR Product",
-  "description": "Contrato de dados para produtos administrados pelo SAR.",
+  "$id": "urn:sar:schema:brand",
+  "title": "SAR Brand",
+  "description": "Contrato de dados para marcas administradas pelo SAR.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema_version",
-    "product_id",
     "brand_id",
     "name",
     "slug",
-    "product_type",
     "status",
+    "default_locale",
+    "timezone",
+    "default_currency",
     "created_at",
     "updated_at"
   ],
   "properties": {
     "schema_version": {
       "type": "integer",
-      "const": 1
-    },
-    "product_id": {
-      "type": "string",
-      "pattern": "^prd_[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
-    },
+      "const": 1,
+      "description": "Versão do contrato; valor atual 1."    },
     "brand_id": {
       "type": "string",
       "pattern": "^brd_[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
@@ -43,14 +40,6 @@
     "description": {
       "type": "string"
     },
-    "product_type": {
-      "type": "string",
-      "enum": [
-        "digital",
-        "physical",
-        "service"
-      ]
-    },
     "status": {
       "type": "string",
       "enum": [
@@ -59,6 +48,18 @@
         "paused",
         "archived"
       ]
+    },
+    "default_locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$"
+    },
+    "timezone": {
+      "type": "string",
+      "minLength": 1
+    },
+    "default_currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
     },
     "created_at": {
       "type": "string",
