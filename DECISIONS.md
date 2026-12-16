@@ -103,3 +103,57 @@
 | ADR-001 a ADR-015 | Propostas para aprovação |
 
 Toda alteração deverá registrar justificativa, impacto e versão.
+
+
+
+## ADR-016 — Estrutura de Diretórios do Projeto
+
+**Status:** Aprovada  
+**Data:** 2026-12-16
+
+### Contexto
+
+O SAR deverá administrar múltiplas marcas e produtos digitais utilizando uma infraestrutura compartilhada.
+
+A organização dos arquivos precisa preservar a separação entre o código central, os módulos funcionais, as marcas administradas, a documentação e os dados operacionais.
+
+### Decisão
+
+Adotar uma estrutura modular de diretórios, organizada em três áreas principais:
+
+1. Infraestrutura e código compartilhado, em `src/sar/`.
+2. Marcas e seus respectivos recursos, em `brands/`.
+3. Dados operacionais e temporários, em `var/`.
+
+A estrutura completa aprovada está definida na proposta de diretórios da Etapa 1C.1.
+
+### Regras arquiteturais
+
+- O código central não poderá depender de informações específicas de uma marca.
+- Cada marca deverá possuir identificação e configuração próprias.
+- Os módulos deverão ser reutilizáveis entre diferentes marcas.
+- Integrações externas ficarão separadas da lógica central.
+- Esquemas de validação deverão ser centralizados em `schemas/`.
+- Testes automatizados deverão permanecer em `tests/`.
+- Documentação técnica deverá ser organizada em `docs/`.
+- Dados operacionais, bancos locais, logs, exportações e arquivos temporários deverão permanecer em `var/`.
+- O conteúdo de `var/` não deverá ser versionado no Git.
+- A criação de diretórios e módulos ocorrerá progressivamente, conforme sua necessidade real.
+
+### Consequências
+
+**Benefícios esperados:**
+- Separação entre infraestrutura e empreendimentos.
+- Reutilização de funcionalidades.
+- Facilidade para adicionar novas marcas.
+- Maior organização e manutenção do código.
+- Redução do risco de mistura entre dados de diferentes negócios.
+
+**Custos e limitações:**
+- Necessidade de estabelecer contratos entre os módulos.
+- Maior disciplina na organização dos arquivos.
+- Necessidade de validar o isolamento de dados entre marcas.
+
+### Escopo
+
+Esta decisão define a organização lógica do projeto. Não representa a implementação dos diretórios, módulos ou funcionalidades descritos.

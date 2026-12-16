@@ -34,3 +34,6 @@ Thumbs.db
 *.tmp
 *.log
 .cache/
+
+# Dados operacionais locais do SAR
+/var/
