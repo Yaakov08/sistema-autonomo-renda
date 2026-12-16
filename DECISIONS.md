@@ -375,3 +375,86 @@ A utilização de formatos complementares não deverá comprometer a consistênc
 ### Escopo
 
 Esta decisão estabelece as convenções oficiais de nomenclatura e representação de dados do SAR. Não representa a implementação dos esquemas, validadores, mecanismos de migração ou persistência.
+
+## ADR-019 — Inventário de Entidades Fundamentais
+
+**Status:** Aprovada  
+**Data:** 2026-12-16
+
+### Contexto
+
+O SAR deverá administrar múltiplas marcas e seus respectivos produtos, conteúdos, clientes, pedidos, campanhas e integrações.
+
+É necessário estabelecer um inventário inicial de entidades para orientar a criação dos contratos técnicos e preservar a separação de responsabilidades entre os módulos.
+
+### Decisão
+
+Adotar as seguintes 11 entidades fundamentais:
+
+#### 1. Entidades de negócio
+
+| Entidade | Responsabilidade |
+|---|---|
+| `brand` | Representar cada marca administrada pelo SAR. |
+| `product` | Representar produtos comercializados por uma marca. |
+| `product_version` | Identificar versões específicas de produtos e suas entregas. |
+| `customer` | Representar clientes associados a uma marca. |
+| `order` | Registrar pedidos e seu estado comercial. |
+| `campaign` | Organizar campanhas de aquisição e divulgação. |
+
+#### 2. Entidades editoriais
+
+| Entidade | Responsabilidade |
+|---|---|
+| `content` | Armazenar conteúdos editoriais, como artigos, roteiros e carrosséis. |
+| `publication` | Registrar publicações agendadas ou realizadas em plataformas externas. |
+| `asset` | Representar arquivos associados aos conteúdos, como imagens, vídeos e documentos. |
+
+#### 3. Entidades operacionais
+
+| Entidade | Responsabilidade |
+|---|---|
+| `event` | Registrar acontecimentos internos e notificações externas. |
+| `integration` | Representar conexões com plataformas e serviços externos. |
+
+### Princípios de relacionamento
+
+1. Uma marca poderá administrar vários produtos, conteúdos, clientes e campanhas.
+2. Um produto poderá possuir várias versões.
+3. Um conteúdo poderá utilizar vários arquivos.
+4. Um conteúdo poderá originar várias publicações.
+5. Um pedido poderá conter vários produtos.
+6. Eventos poderão estar associados a diferentes entidades.
+7. Integrações externas não serão proprietárias dos dados internos do SAR.
+8. Dados de clientes permanecerão isolados por marca, sem compartilhamento automático.
+
+### Regras arquiteturais
+
+- Produto e versão de produto serão entidades distintas.
+- Conteúdo e publicação serão entidades distintas.
+- Pedidos serão registros internos do SAR, independentes dos identificadores dos provedores de pagamento.
+- Eventos terão identidade e rastreabilidade próprias.
+- As relações e cardinalidades definitivas serão especificadas nos contratos técnicos.
+- Novas entidades poderão ser adicionadas mediante justificativa arquitetural.
+
+### Consequências
+
+**Benefícios esperados:**
+
+- Organização consistente dos dados.
+- Separação clara de responsabilidades.
+- Facilidade de expansão para novas marcas.
+- Maior rastreabilidade comercial e operacional.
+- Redução do acoplamento entre módulos e plataformas externas.
+
+**Custos e limitações:**
+
+- Necessidade de definir contratos específicos para cada entidade.
+- Necessidade de estabelecer relacionamentos e regras de integridade.
+- Maior rigor na manutenção dos dados multi-marca.
+
+### Escopo
+
+Esta decisão aprova o inventário conceitual inicial das entidades fundamentais do SAR. Não representa a implementação das entidades, dos esquemas ou dos relacionamentos.
+
+A definição dos contratos técnicos ocorrerá progressivamente, começando pela entidade `brand`.
