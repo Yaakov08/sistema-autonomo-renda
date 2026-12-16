@@ -266,4 +266,112 @@ Esta decisão estabelece a convenção oficial de identificação do SAR. Não r
 
 A implementação ocorrerá em etapa posterior, conforme os contratos técnicos do projeto.
 
+## ADR-018 — Convenções de Nomenclatura e Representação de Dados
 
+**Status:** Aprovada  
+**Data:** 2026-12-16
+
+### Contexto
+
+O SAR será composto por módulos independentes que precisarão compartilhar, armazenar e processar informações de maneira consistente.
+
+É necessário estabelecer convenções comuns para nomenclatura, representação, validação, armazenamento e versionamento de dados.
+
+### 1. Convenções de nomenclatura
+
+Adotar os seguintes padrões:
+
+| Elemento | Convenção | Exemplo |
+|---|---|---|
+| Arquivos e diretórios | `snake_case` | `order_manager.py` |
+| Variáveis | `snake_case` | `customer_id` |
+| Funções | `snake_case` | `create_order()` |
+| Classes Python | `PascalCase` | `OrderManager` |
+| Constantes | `UPPER_SNAKE_CASE` | `MAX_RETRIES` |
+| Chaves JSON | `snake_case` | `created_at` |
+| Identificadores | Prefixo + UUIDv7 | `ord_019...` |
+| Slugs | `kebab-case` | `guia-economia-brasil` |
+
+### 2. Representação e intercâmbio de dados
+
+- JSON será o formato principal de intercâmbio entre módulos.
+- Arquivos de dados deverão utilizar codificação UTF-8.
+- Datas e horários deverão seguir ISO 8601.
+- Horários deverão ser armazenados em UTC, com informação explícita de fuso quando necessária.
+- Valores monetários deverão ser representados por números inteiros em unidades mínimas da moeda, como centavos.
+- Valores monetários deverão identificar sua moeda, utilizando códigos ISO 4217, como `BRL`.
+- Valores booleanos deverão utilizar `true` e `false`.
+- Valores ausentes poderão utilizar `null`, desde que o contrato do campo permita.
+
+Exemplo:
+
+```json
+{
+  "amount_cents": 29790,
+  "currency": "BRL"
+}
+```
+
+### 3. Contratos de dados
+
+Todo contrato deverá definir, conforme aplicável:
+
+- Nome e finalidade dos campos.
+- Tipos de dados.
+- Campos obrigatórios e opcionais.
+- Regras de validação.
+- Valores permitidos e restrições.
+- Versão do esquema.
+
+Os contratos deverão ser documentados e centralizados em `schemas/`.
+
+### 4. Versionamento e compatibilidade
+
+- Todo esquema de dados deverá possuir versão explícita.
+- Alterações incompatíveis exigirão uma nova versão do esquema.
+- Alterações compatíveis poderão permanecer na versão existente.
+- Os módulos não poderão modificar silenciosamente dados cuja responsabilidade pertença a outros módulos.
+- Alterações incompatíveis deverão possuir estratégia documentada de migração.
+- A compatibilidade entre versões deverá ser considerada nas integrações e nos dados persistidos.
+
+### 5. Validação e tratamento de erros
+
+- Dados recebidos deverão ser validados conforme seus contratos.
+- Dados inválidos deverão ser rejeitados, sem correções silenciosas ou interpretações arbitrárias.
+- Erros deverão ser registrados de maneira estruturada.
+- Registros de erro não deverão expor credenciais, segredos ou dados pessoais desnecessários.
+- A validação deverá ocorrer nas fronteiras entre módulos e nas entradas externas.
+
+### 6. Formatos complementares
+
+JSON será o padrão principal de intercâmbio, mas não será o único formato permitido.
+
+Outros formatos poderão ser utilizados quando houver justificativa técnica, incluindo:
+
+- SQLite para persistência estruturada.
+- CSV para exportação e intercâmbio tabular.
+- Outros formatos específicos quando necessários para integrações.
+
+A utilização de formatos complementares não deverá comprometer a consistência dos contratos de dados.
+
+### Consequências
+
+**Benefícios esperados:**
+
+- Consistência entre módulos.
+- Maior facilidade de integração.
+- Redução de erros de interpretação.
+- Melhor rastreabilidade e manutenção.
+- Compatibilidade controlada ao longo da evolução do sistema.
+- Maior facilidade para exportar e migrar dados.
+
+**Custos e limitações:**
+
+- Necessidade de manter esquemas atualizados.
+- Maior rigor na validação das entradas.
+- Necessidade de documentar migrações e compatibilidade.
+- Trabalho adicional para manter contratos consistentes entre módulos.
+
+### Escopo
+
+Esta decisão estabelece as convenções oficiais de nomenclatura e representação de dados do SAR. Não representa a implementação dos esquemas, validadores, mecanismos de migração ou persistência.
